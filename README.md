@@ -24,7 +24,7 @@ Une PWA doit être servie en **HTTPS**. GitHub Pages le fait gratuitement.
      git push -u origin main
      ```
    - ou sur le site : *Add file → Upload files*, puis glisser tout le contenu du dossier.
-3. Dans le dépôt, aller dans **Settings → Pages**. Choisir *Source : Deploy from a branch*, puis *Branch : `main`*, dossier `/ (root)*, puis **Save**.
+3. Dans le dépôt, aller dans **Settings → Pages**. Choisir *Source : Deploy from a branch*, puis la branche `main` et le dossier `/ (root)`, et cliquer sur **Save**.
 4. Après une minute, l'appli est en ligne à l'adresse `https://<votre-compte>.github.io/atelier-code/`.
 
 ## 2. L'installer sur le téléphone
@@ -67,7 +67,8 @@ npm run verifier
 - la structure de chaque leçon et exercice (champs obligatoires, identifiants uniques) ;
 - les exercices **« Que va afficher ce code ? »** : le code est **réellement exécuté**, et la sortie doit être exactement la bonne réponse, et aucune des mauvaises ;
 - les exercices **« TypeScript accepte-t-il ce code ? »** : chaque extrait passe par `tsc --strict` ;
-- que chaque fichier de l'appli figure dans `sw.js`, sinon il manquerait hors ligne.
+- que chaque fichier de l'appli figure dans `sw.js`, sinon il manquerait hors ligne ;
+- qu'aucun fichier ne contient d'emoji ni de référence à un autre langage que JavaScript et TypeScript.
 
 ---
 
@@ -93,9 +94,9 @@ outils/                 vérificateur de contenu, serveur local
 
 ## Comment l'appli fait apprendre
 
-- **Leçon** : 2 à 4 fiches courtes avec une comparaison Python ↔ JavaScript, puis 5 à 7 exercices corrigés tout de suite. Un exercice raté **revient une fois** en fin de leçon. La leçon se termine par les cartes « À retenir ».
+- **Leçon** : 2 à 4 fiches courtes, illustrées par des exemples tirés d'applis de gestion, puis 5 à 7 exercices corrigés immédiatement. Un exercice raté **revient une fois** en fin de leçon. La leçon se termine par les cartes « À retenir ».
 - **Révisions** (boîtes de Leitner) : une bonne réponse fait revenir l'élément après 1, 3, 7, 14 puis 30 jours. Une erreur le fait revenir dès le lendemain. Une session de révision compte au plus 15 éléments.
-- **Console** : pour essayer un exemple ou vérifier une intuition. Les boutons « ▶ Essayer » des fiches et des corrections y envoient le code.
+- **Console** : pour essayer un exemple ou vérifier une intuition. Les boutons « Essayer » des fiches et des corrections y envoient le code.
 
 ## Écrire du contenu
 
@@ -106,14 +107,14 @@ export default {
   id: 'react',                 // court, unique
   titre: 'React',
   sousTitre: 'Composants, état, effets',
-  icone: '⚛',                  // 1 à 3 caractères
+  icone: 'R',                  // 1 à 3 lettres, sans emoji
   lecons: [
     {
       id: 'react-1',           // unique dans toute l'appli
       titre: 'Premier composant',
       duree: 6,                // minutes (indicatif)
       fiches: [
-        { titre: '…', texte: 'Texte avec **gras**, `code`,\n\n- une liste', code: '…', python: '…' },
+        { titre: '…', texte: 'Texte avec **gras**, `code`,\n\n- une liste', code: '…' },
       ],
       exercices: [ /* voir ci-dessous */ ],
       cartes: [{ recto: 'Question ?', verso: 'Réponse.' }],
@@ -144,4 +145,8 @@ Conseils de rédaction :
 
 - une notion par fiche ;
 - des exemples concrets d'applis de gestion (stock, commandes, caisse, rendez-vous) ;
-- au moins un exercice « piège » par leçon, avec une explication qui dit **pourquoi**.
+- au moins un exercice « piège » par leçon, avec une explication qui dit **pourquoi** ;
+- des phrases complètes et grammaticalement correctes, y compris dans les cartes et les explications ;
+- aucun emoji, et aucune référence à d'autres langages que JavaScript et TypeScript. Le vérificateur refuse les deux.
+
+Les identifiants des cartes sont calculés d'après leur position dans la leçon (`js-1-c1`, `js-1-c2`…). Pour ne pas perdre la progression déjà enregistrée, on ne supprime pas une carte et on ne change pas leur ordre : on modifie son texte sur place, et on ajoute les nouvelles cartes à la fin. De même, on ne change jamais l'`id` d'un exercice existant.

@@ -9,6 +9,9 @@
 // - les exercices « compile » : chaque extrait est passé à TypeScript (tsc --strict),
 //   et le résultat doit correspondre à la réponse attendue.
 //   (Nécessite TypeScript : « npm install » dans ce dossier, ou variable TSC=chemin/vers/tsc.)
+// - que chaque fichier de l'appli figure dans la liste FICHIERS de sw.js ;
+// - qu'aucun fichier ne contient d'emoji, ni de référence à un autre langage que
+//   JavaScript et TypeScript (règle de rédaction du projet).
 
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -130,7 +133,7 @@ function trouverTsc() {
 
 const tsc = trouverTsc();
 if (!tsc) {
-  console.warn(`⚠ TypeScript introuvable : ${exercicesCompile.length} exercices « compile » NON vérifiés (faire « npm install »).`);
+  console.warn(`Attention : TypeScript introuvable : ${exercicesCompile.length} exercices « compile » NON vérifiés (faire « npm install »).`);
 } else if (exercicesCompile.length) {
   const dossier = fs.mkdtempSync(path.join(os.tmpdir(), 'verif-ts-'));
   for (const ex of exercicesCompile) {
@@ -169,12 +172,28 @@ for (const f of [...fichiersDe('js'), ...fichiersDe('css'), ...fichiersDe('icone
   if (!sw.includes(`'./${f}'`)) signaler('sw.js', `le fichier ${f} manque dans la liste FICHIERS (il ne marchera pas hors ligne)`);
 }
 
+// ---------------------------------------------------------------- règles de rédaction
+// \p{Extended_Pictographic} désigne les caractères qui peuvent s'afficher comme des emoji
+// (y compris certains triangles et panneaux). Les symboles typographiques simples (✓ ✗ → ‹ ×) restent permis.
+const EMOJI = /\p{Extended_Pictographic}/u;
+const AUTRE_LANGAGE = /python/i;
+const fichiersTexte = [...fichiersDe('js'), ...fichiersDe('css'), ...fichiersDe('outils'), 'index.html', 'manifest.webmanifest', 'sw.js', 'README.md'];
+for (const f of fichiersTexte) {
+  const lignes = fs.readFileSync(path.join(racine, f), 'utf8').split('\n');
+  lignes.forEach((ligne, i) => {
+    const emoji = ligne.match(EMOJI);
+    if (emoji) signaler(`${f}:${i + 1}`, `emoji interdit « ${emoji[0]} »`);
+    // Le vérificateur contient forcément le mot qu'il cherche : on l'exclut de ce contrôle.
+    if (!f.startsWith('outils/') && AUTRE_LANGAGE.test(ligne)) signaler(`${f}:${i + 1}`, 'référence à Python interdite');
+  });
+}
+
 // ---------------------------------------------------------------- bilan
 const nbLecons = MODULES.reduce((n, m) => n + m.lecons.length, 0);
 const nbExercices = MODULES.reduce((n, m) => n + m.lecons.reduce((k, l) => k + l.exercices.length, 0), 0);
 console.log(`${MODULES.length} modules, ${nbLecons} leçons, ${nbExercices} exercices (${exercicesPredire.length} exécutés, ${tsc ? exercicesCompile.length : 0} compilés).`);
 if (erreurs.length) {
-  console.error(`\n✗ ${erreurs.length} problème(s) :\n- ${erreurs.join('\n- ')}`);
+  console.error(`\nÉchec : ${erreurs.length} problème(s) :\n- ${erreurs.join('\n- ')}`);
   process.exit(1);
 }
-console.log('✓ Contenu valide.');
+console.log('Contenu valide.');

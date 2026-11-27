@@ -30,21 +30,4 @@ export function surligner(code) {
   return html;
 }
 
-/** Surlignage pour Python (fiches de comparaison) : seulement commentaires, chaînes et mots-clés. */
-const MOTS_PY = new Set('def return if else elif for in while import from as class try except raise with lambda not and or None True False'.split(' '));
-const JETON_PY = /(#[^\n]*)|([fF]?'(?:\\.|[^'\\\n])*'|[fF]?"(?:\\.|[^"\\\n])*")|(\b\d+(?:\.\d+)?\b)|([A-Za-z_][\w]*)|([\s\S])/g;
-
-export function surlignerPython(code) {
-  let html = '';
-  for (const m of code.matchAll(JETON_PY)) {
-    const [tout, commentaire, chaine, nombre, mot] = m;
-    if (commentaire) html += `<span class="c-com">${echapper(tout)}</span>`;
-    else if (chaine) html += `<span class="c-str">${echapper(tout)}</span>`;
-    else if (nombre) html += `<span class="c-num">${tout}</span>`;
-    else if (mot && MOTS_PY.has(mot)) html += `<span class="c-mot">${mot}</span>`;
-    else html += echapper(tout);
-  }
-  return html;
-}
-
 export { echapper };

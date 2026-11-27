@@ -527,10 +527,6 @@ h2 {
   tab-size: 2;
 }
 
-.code-python {
-  opacity: 0.85;
-}
-
 .c-mot {
   color: var(--c-mot);
 }
@@ -804,8 +800,23 @@ h2 {
 }
 
 .bilan-icone {
-  font-size: 3.5rem;
-  line-height: 1;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--accent-doux);
+  color: var(--accent);
+}
+
+.bilan-icone svg {
+  width: 36px;
+  height: 36px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .bilan-score {

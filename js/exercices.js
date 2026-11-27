@@ -70,7 +70,7 @@ function panneauCorrection(ex, actions, reussi, bonneReponse) {
       'div',
       { class: 'correction-actions' },
       ex.type === 'predire' && actions.ouvrirConsole
-        ? el('button', { class: 'btn btn-discret', onclick: () => actions.ouvrirConsole(ex.code) }, '▶ Essayer')
+        ? el('button', { class: 'btn btn-discret', onclick: () => actions.ouvrirConsole(ex.code) }, 'Essayer')
         : null,
       suite,
     ),

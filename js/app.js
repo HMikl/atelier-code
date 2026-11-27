@@ -8,10 +8,10 @@ import { executer } from './console.js';
 import { el, melanger } from './dom.js';
 import * as etat from './etat.js';
 import { afficherExercice } from './exercices.js';
-import { surligner, surlignerPython } from './surlignage.js';
+import { surligner } from './surlignage.js';
 import { texteEnHtml } from './texte.js';
 
-const VERSION_APPLI = '1.0.0';
+const VERSION_APPLI = '1.1.0';
 const MAX_REVISIONS = 15;
 const ecran = document.getElementById('ecran');
 const barreOnglets = document.getElementById('onglets');
@@ -96,6 +96,16 @@ const entete = (titre, sousTitre, retour) =>
     el('div', {}, el('h1', {}, titre), sousTitre ? el('p', { class: 'sous-titre' }, sousTitre) : null),
   );
 
+// Pictogrammes des écrans de bilan, dessinés comme les icônes de la barre d'onglets.
+const PICTOGRAMMES = {
+  etoile: '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z" />',
+  coche: '<path d="M5 12.5l4.5 4.5L19 7.5" />',
+  recommencer: '<path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5" />',
+};
+
+const iconeBilan = (nom) =>
+  el('div', { class: 'bilan-icone', 'aria-hidden': 'true', html: `<svg viewBox="0 0 24 24">${PICTOGRAMMES[nom]}</svg>` });
+
 const barre = (pourcent) => el('div', { class: 'barre' }, el('div', { style: `width:${pourcent}%` }));
 
 // ------------------------------------------------------------ accueil
@@ -112,7 +122,7 @@ function vueAccueil() {
     el(
       'header',
       { class: 'entete entete-accueil' },
-      el('div', {}, el('h1', {}, `${salut} 👋`), el('p', { class: 'sous-titre' }, 'Quelques minutes par jour suffisent.')),
+      el('div', {}, el('h1', {}, salut), el('p', { class: 'sous-titre' }, 'Quelques minutes par jour suffisent.')),
       el('div', { class: 'serie', title: 'Jours consécutifs de pratique' }, el('strong', {}, String(nbSerie)), el('span', {}, nbSerie > 1 ? 'jours' : 'jour')),
     ),
     dus > 0
@@ -133,7 +143,7 @@ function vueAccueil() {
           el('span', { class: 'carte-action-texte' }, `Environ ${suite.lecon.duree} minutes`),
           el('span', { class: 'carte-action-bouton' }, Object.keys(etat.lire().lecons).length ? 'Continuer →' : 'Commencer →'),
         )
-      : el('div', { class: 'carte-action' }, el('span', { class: 'carte-action-titre' }, 'Tous les modules sont terminés 🎉'), el('span', { class: 'carte-action-texte' }, 'Les révisions continuent chaque jour.')),
+      : el('div', { class: 'carte-action' }, el('span', { class: 'carte-action-titre' }, 'Tous les modules sont terminés'), el('span', { class: 'carte-action-texte' }, 'Les révisions continuent chaque jour.')),
     el('h2', { class: 'titre-section' }, 'Vos modules'),
     MODULES.map(tuileModule),
   );
@@ -263,14 +273,13 @@ function vueLecon(id) {
       el('p', { class: 'exo-type' }, `${lecon.titre}`),
       el('h2', {}, fiche.titre),
       el('div', { class: 'fiche-texte', html: texteEnHtml(fiche.texte) }),
-      fiche.python ? el('div', { class: 'comparaison' }, el('span', { class: 'etiquette-code' }, 'Python'), el('pre', { class: 'code code-python' }, el('code', { html: surlignerPython(fiche.python) }))) : null,
       fiche.code
         ? el(
             'div',
             { class: 'comparaison' },
             el('span', { class: 'etiquette-code' }, module.id === 'ts' ? 'TypeScript' : 'JavaScript'),
             el('pre', { class: 'code' }, el('code', { html: surligner(fiche.code) })),
-            module.id === 'js' && !fiche.code.includes('…') ? el('button', { class: 'btn btn-discret btn-petit', onclick: () => ouvrirConsole(fiche.code) }, '▶ Essayer dans la console') : null,
+            module.id === 'js' && !fiche.code.includes('…') ? el('button', { class: 'btn btn-discret btn-petit', onclick: () => ouvrirConsole(fiche.code) }, 'Essayer dans la console') : null,
           )
         : null,
       el('div', { class: 'pied-exo' }, el('button', { class: 'btn btn-principal', onclick: suivant }, derniere ? 'Passer aux exercices' : 'Suivant')),
@@ -305,7 +314,7 @@ function vueLecon(id) {
       el(
         'div',
         { class: 'bilan' },
-        el('div', { class: 'bilan-icone' }, parfait ? '🏆' : score / total >= 0.6 ? '💪' : '🌱'),
+        iconeBilan(parfait ? 'etoile' : score / total >= 0.6 ? 'coche' : 'recommencer'),
         el('h2', {}, 'Leçon terminée'),
         el('p', { class: 'bilan-score' }, el('strong', {}, `${score}/${total}`), ' du premier coup'),
         el('p', { class: 'aide' }, parfait ? 'Parfait ! Ces notions reviendront en révision pour s’ancrer.' : 'Les exercices ratés reviendront en révision dès demain.'),
@@ -341,7 +350,7 @@ function vueRienAReviser() {
     el(
       'div',
       { class: 'vide' },
-      el('div', { class: 'bilan-icone' }, '✅'),
+      iconeBilan('coche'),
       el('p', {}, 'Rien à réviser aujourd’hui.'),
       el('p', { class: 'aide' }, 'Chaque exercice revient après 1, 3, 7, 14 puis 30 jours si vous répondez juste, et dès le lendemain si vous vous trompez.'),
       faites.length
@@ -382,7 +391,7 @@ function sessionRevision(liste, titre) {
         el(
           'div',
           { class: 'bilan' },
-          el('div', { class: 'bilan-icone' }, '🧠'),
+          iconeBilan('coche'),
           el('h2', {}, `${titre} terminé${titre === 'Révisions' ? 'es' : ''}`),
           el('p', { class: 'bilan-score' }, el('strong', {}, `${reussis}/${liste.length}`)),
           el('div', { class: 'pied-exo pied-bilan' }, el('button', { class: 'btn btn-principal', onclick: finir }, 'Retour à l’accueil')),
@@ -453,7 +462,7 @@ function vueConsole() {
   });
   editeur.value = initial ?? "// Écrivez du JavaScript, puis « Exécuter ».\nconst nom = 'monde';\nconsole.log(`Bonjour ${nom} !`);";
   const sortie = el('div', { class: 'sortie', 'aria-live': 'polite' });
-  const lancer = el('button', { class: 'btn btn-principal' }, '▶ Exécuter');
+  const lancer = el('button', { class: 'btn btn-principal' }, 'Exécuter');
 
   // La touche Tab insère deux espaces (clavier physique).
   editeur.addEventListener('keydown', (e) => {

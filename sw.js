@@ -3,10 +3,10 @@
 // Au premier chargement, tous les fichiers de la liste sont copiés dans le cache du téléphone.
 // Ensuite, l'appli est servie depuis ce cache (même en mode avion).
 //
-// ⚠ À CHAQUE MODIFICATION D'UN FICHIER : augmenter VERSION, sinon les téléphones
+// IMPORTANT : à chaque modification D'UN FICHIER : augmenter VERSION, sinon les téléphones
 // garderont l'ancienne copie. L'appli proposera alors « Mettre à jour ».
 
-const VERSION = 'v1';
+const VERSION = 'v2';
 const CACHE = `atelier-code-${VERSION}`;
 
 const FICHIERS = [
