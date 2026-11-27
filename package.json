@@ -1,0 +1,13 @@
+{
+  "name": "atelier-code",
+  "private": true,
+  "type": "module",
+  "description": "Appli d'apprentissage hors ligne (PWA). Aucune compilation : les fichiers sont servis tels quels.",
+  "scripts": {
+    "verifier": "node outils/verifier-contenu.mjs",
+    "serveur": "node outils/serveur.mjs"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2"
+  }
+}

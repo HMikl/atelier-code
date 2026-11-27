@@ -1,0 +1,1036 @@
+/* Atelier Code — feuille de style unique, pensée d'abord pour le téléphone. */
+
+/* ------------------------------------------------------------ couleurs */
+:root {
+  color-scheme: light;
+  --fond: #f6f3ee;
+  --surface: #ffffff;
+  --surface-2: #efeae2;
+  --texte: #1f1d1a;
+  --texte-2: #6b655c;
+  --bord: #e2dbd0;
+  --accent: #c2410c;
+  --accent-texte: #ffffff;
+  --accent-doux: #fbe6da;
+  --ok: #15803d;
+  --ok-doux: #dcf3e3;
+  --ko: #b91c1c;
+  --ko-doux: #fbe0e0;
+  --code-fond: #1f2430;
+  --code-texte: #e6e1d6;
+  --c-mot: #f0a35e;
+  --c-str: #a5d6a7;
+  --c-num: #f48fb1;
+  --c-com: #8a8f9c;
+  --c-typ: #81c7f5;
+  --ombre: 0 1px 2px rgb(0 0 0 / 6%), 0 4px 14px rgb(0 0 0 / 5%);
+  --rayon: 14px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --fond: #15171c;
+    --surface: #1e2128;
+    --surface-2: #272b33;
+    --texte: #ece8e1;
+    --texte-2: #a39d93;
+    --bord: #323741;
+    --accent: #f08a4b;
+    --accent-texte: #1a1208;
+    --accent-doux: #3a2618;
+    --ok: #4ade80;
+    --ok-doux: #163522;
+    --ko: #f87171;
+    --ko-doux: #3d1b1b;
+    --code-fond: #0f1116;
+    --ombre: none;
+  }
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --fond: #15171c;
+  --surface: #1e2128;
+  --surface-2: #272b33;
+  --texte: #ece8e1;
+  --texte-2: #a39d93;
+  --bord: #323741;
+  --accent: #f08a4b;
+  --accent-texte: #1a1208;
+  --accent-doux: #3a2618;
+  --ok: #4ade80;
+  --ok-doux: #163522;
+  --ko: #f87171;
+  --ko-doux: #3d1b1b;
+  --code-fond: #0f1116;
+  --ombre: none;
+}
+
+/* ------------------------------------------------------------ base */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  background: var(--fond);
+  color: var(--texte);
+  font: 16px/1.55 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  min-height: 100dvh;
+}
+
+code,
+pre,
+textarea {
+  font-family: ui-monospace, 'SF Mono', 'Cascadia Mono', 'Roboto Mono', Menlo, Consolas, monospace;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+h1,
+h2 {
+  line-height: 1.25;
+  margin: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+#ecran {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 0 16px calc(88px + env(safe-area-inset-bottom));
+}
+
+.plein-ecran #ecran {
+  padding-bottom: 24px;
+}
+
+.vue {
+  padding-top: calc(16px + env(safe-area-inset-top));
+}
+
+/* ------------------------------------------------------------ en-têtes */
+.entete {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 8px 0 20px;
+}
+
+.entete h1 {
+  font-size: 1.6rem;
+  letter-spacing: -0.01em;
+}
+
+.sous-titre {
+  margin: 4px 0 0;
+  color: var(--texte-2);
+  font-size: 0.95rem;
+}
+
+.retour {
+  font-size: 2rem;
+  line-height: 1;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--surface);
+  box-shadow: var(--ombre);
+  flex: none;
+}
+
+.entete-accueil {
+  justify-content: space-between;
+}
+
+.serie {
+  display: grid;
+  justify-items: center;
+  background: var(--accent-doux);
+  color: var(--accent);
+  border-radius: var(--rayon);
+  padding: 6px 14px;
+  line-height: 1.1;
+  flex: none;
+}
+
+.serie strong {
+  font-size: 1.5rem;
+}
+
+.serie span {
+  font-size: 0.75rem;
+}
+
+.titre-section {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--texte-2);
+  margin: 28px 0 10px;
+}
+
+/* ------------------------------------------------------------ cartes et tuiles */
+.carte-action {
+  display: grid;
+  gap: 4px;
+  background: var(--surface);
+  border-radius: var(--rayon);
+  padding: 18px;
+  margin-bottom: 12px;
+  box-shadow: var(--ombre);
+  border: 1px solid var(--bord);
+}
+
+.carte-revision {
+  background: var(--accent);
+  color: var(--accent-texte);
+  border-color: transparent;
+}
+
+.carte-revision .carte-action-texte {
+  color: inherit;
+  opacity: 0.85;
+}
+
+.carte-action-titre {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.carte-action-texte {
+  color: var(--texte-2);
+  font-size: 0.92rem;
+}
+
+.carte-action-bouton {
+  margin-top: 8px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.carte-revision .carte-action-bouton {
+  color: inherit;
+}
+
+.etiquette {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.tuile {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--bord);
+  border-radius: var(--rayon);
+  padding: 14px;
+  margin-bottom: 10px;
+  box-shadow: var(--ombre);
+}
+
+.tuile-grise {
+  opacity: 0.55;
+  box-shadow: none;
+}
+
+.tuile-corps {
+  display: grid;
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
+}
+
+.tuile-texte {
+  color: var(--texte-2);
+  font-size: 0.88rem;
+}
+
+.pastille {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  background: var(--surface-2);
+  flex: none;
+}
+
+.pastille-js {
+  background: #f7df1e;
+  color: #1f1d1a;
+}
+
+.pastille-ts {
+  background: #3178c6;
+  color: #fff;
+}
+
+.barre {
+  height: 6px;
+  background: var(--surface-2);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.barre > div {
+  height: 100%;
+  background: var(--accent);
+  border-radius: inherit;
+  transition: width 0.3s ease;
+}
+
+/* ------------------------------------------------------------ liste des leçons */
+.liste-lecons {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.lecon {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--bord);
+  border-radius: var(--rayon);
+  padding: 14px;
+}
+
+.lecon.suivante {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+.lecon-num {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  background: var(--surface-2);
+  flex: none;
+}
+
+.lecon.faite .lecon-num {
+  background: var(--ok-doux);
+  color: var(--ok);
+}
+
+.lecon-corps {
+  display: grid;
+  gap: 2px;
+}
+
+/* ------------------------------------------------------------ boutons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 50px;
+  padding: 12px 20px;
+  border-radius: 12px;
+  border: 1px solid var(--bord);
+  background: var(--surface);
+  font-weight: 650;
+  cursor: pointer;
+  text-align: center;
+  transition: transform 0.08s ease;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+  transform: none;
+}
+
+.btn-principal {
+  background: var(--accent);
+  color: var(--accent-texte);
+  border-color: transparent;
+}
+
+.btn-discret {
+  background: transparent;
+}
+
+.btn-petit {
+  min-height: 38px;
+  padding: 6px 14px;
+  font-size: 0.9rem;
+}
+
+.btn-ok {
+  background: var(--ok-doux);
+  color: var(--ok);
+  border-color: transparent;
+}
+
+.btn-ko {
+  background: var(--ko-doux);
+  color: var(--ko);
+  border-color: transparent;
+}
+
+.btn-danger {
+  color: var(--ko);
+  border-color: var(--ko);
+  background: transparent;
+}
+
+.ligne-boutons {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ------------------------------------------------------------ leçon : haut */
+.vue-lecon {
+  padding-top: 0;
+}
+
+.haut-lecon {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: calc(10px + env(safe-area-inset-top)) 0 10px;
+  background: var(--fond);
+}
+
+.fermer {
+  width: 40px;
+  height: 40px;
+  border: none;
+  background: none;
+  font-size: 1.9rem;
+  line-height: 1;
+  color: var(--texte-2);
+  cursor: pointer;
+  flex: none;
+}
+
+.barre-lecon {
+  flex: 1;
+  height: 10px;
+}
+
+.zone-lecon {
+  padding-top: 8px;
+}
+
+.origine {
+  margin: 0 0 4px;
+  font-size: 0.8rem;
+  color: var(--texte-2);
+}
+
+/* ------------------------------------------------------------ fiches */
+.fiche h2 {
+  font-size: 1.45rem;
+  margin-bottom: 12px;
+}
+
+.fiche-texte p,
+.correction-texte p,
+.carte p {
+  margin: 0 0 12px;
+}
+
+.fiche-texte ul,
+.correction-texte ul,
+.carte ul {
+  margin: 0 0 12px;
+  padding-left: 20px;
+}
+
+.fiche-texte li {
+  margin-bottom: 6px;
+}
+
+:not(pre) > code {
+  background: var(--surface-2);
+  padding: 1px 6px;
+  border-radius: 6px;
+  font-size: 0.88em;
+  overflow-wrap: anywhere;
+}
+
+.comparaison {
+  margin: 16px 0;
+}
+
+.etiquette-code {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--texte-2);
+  margin-bottom: 4px;
+}
+
+.comparaison .btn {
+  margin-top: 6px;
+}
+
+/* ------------------------------------------------------------ code */
+.code {
+  background: var(--code-fond);
+  color: var(--code-texte);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin: 0 0 16px;
+  font-size: 0.86rem;
+  line-height: 1.6;
+  overflow-x: auto;
+  white-space: pre;
+  tab-size: 2;
+}
+
+.code-python {
+  opacity: 0.85;
+}
+
+.c-mot {
+  color: var(--c-mot);
+}
+.c-str {
+  color: var(--c-str);
+}
+.c-num {
+  color: var(--c-num);
+}
+.c-com {
+  color: var(--c-com);
+  font-style: italic;
+}
+.c-typ {
+  color: var(--c-typ);
+}
+
+.trou {
+  border-bottom: 2px dashed var(--c-mot);
+  padding: 0 2px;
+}
+
+.trou.rempli {
+  border-bottom-style: solid;
+  color: #fff;
+  font-weight: 700;
+}
+
+.code-lignes {
+  padding: 6px;
+  display: grid;
+  gap: 2px;
+}
+
+.ligne-code {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  text-align: left;
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 10px;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--code-texte);
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 0.86rem;
+  white-space: pre;
+  overflow-x: auto;
+  cursor: pointer;
+}
+
+.ligne-code code {
+  background: none;
+  padding: 0;
+}
+
+.ligne-code .num {
+  color: var(--c-com);
+  min-width: 1.2em;
+  text-align: right;
+  user-select: none;
+}
+
+.ligne-code.choisie {
+  border-color: var(--c-mot);
+  background: rgb(240 163 94 / 12%);
+}
+
+.ligne-code.bonne {
+  border-color: #4ade80;
+  background: rgb(74 222 128 / 14%);
+}
+
+.ligne-code.fausse {
+  border-color: #f87171;
+  background: rgb(248 113 113 / 14%);
+}
+
+.zone-ordre {
+  min-height: 120px;
+  background: var(--code-fond);
+  border-radius: 12px;
+  margin-bottom: 12px;
+}
+
+.zone-ordre .aide {
+  color: var(--c-com);
+  padding: 10px;
+  margin: 0;
+}
+
+.reserve-ordre {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.reserve-ordre .ligne-code {
+  background: var(--code-fond);
+}
+
+/* ------------------------------------------------------------ exercices */
+.exo-type {
+  margin: 0 0 6px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.exo-question {
+  font-size: 1.2rem;
+  margin-bottom: 16px;
+}
+
+.options {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.options-2 {
+  grid-template-columns: 1fr 1fr;
+}
+
+.option {
+  text-align: left;
+  min-height: 54px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 2px solid var(--bord);
+  background: var(--surface);
+  cursor: pointer;
+  transition: border-color 0.12s ease, background 0.12s ease;
+}
+
+.option-code span {
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 0.92rem;
+}
+
+.option-binaire {
+  text-align: center;
+  font-weight: 650;
+}
+
+.option.choisie {
+  border-color: var(--accent);
+  background: var(--accent-doux);
+}
+
+.option.bonne {
+  border-color: var(--ok);
+  background: var(--ok-doux);
+}
+
+.option.fausse {
+  border-color: var(--ko);
+  background: var(--ko-doux);
+}
+
+.corrige .option:not(.bonne):not(.fausse) {
+  opacity: 0.6;
+}
+
+.pied-exo {
+  position: sticky;
+  bottom: 0;
+  padding: 12px 0 calc(12px + env(safe-area-inset-bottom));
+  background: linear-gradient(to bottom, transparent, var(--fond) 18px);
+  display: grid;
+  gap: 10px;
+}
+
+.correction {
+  border-radius: var(--rayon);
+  padding: 16px;
+  animation: monter 0.2s ease;
+}
+
+.correction.ok {
+  background: var(--ok-doux);
+}
+
+.correction.ko {
+  background: var(--ko-doux);
+}
+
+.correction-titre {
+  margin: 0 0 6px;
+  font-weight: 800;
+  font-size: 1.1rem;
+}
+
+.ok .correction-titre {
+  color: var(--ok);
+}
+
+.ko .correction-titre {
+  color: var(--ko);
+}
+
+.correction-reponse {
+  margin: 0 0 8px;
+  font-weight: 600;
+}
+
+.correction-texte {
+  font-size: 0.95rem;
+}
+
+.correction-texte p:last-child {
+  margin-bottom: 0;
+}
+
+.correction-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.correction-actions .btn-principal {
+  flex: 1;
+}
+
+@keyframes monter {
+  from {
+    transform: translateY(12px);
+    opacity: 0;
+  }
+}
+
+.aide {
+  color: var(--texte-2);
+  font-size: 0.9rem;
+}
+
+/* ------------------------------------------------------------ cartes mémoire */
+.carte {
+  background: var(--surface);
+  border: 1px solid var(--bord);
+  border-radius: var(--rayon);
+  padding: 22px 18px;
+  box-shadow: var(--ombre);
+  font-size: 1.1rem;
+}
+
+.carte-recto p:last-child {
+  margin-bottom: 0;
+}
+
+.carte-verso {
+  border-top: 1px dashed var(--bord);
+  margin-top: 16px;
+  padding-top: 16px;
+  color: var(--texte);
+  animation: monter 0.2s ease;
+}
+
+/* ------------------------------------------------------------ bilan */
+.bilan,
+.vide {
+  text-align: center;
+  padding-top: 32px;
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+}
+
+.bilan-icone {
+  font-size: 3.5rem;
+  line-height: 1;
+}
+
+.bilan-score {
+  font-size: 1.1rem;
+  margin: 0;
+}
+
+.bilan-score strong {
+  font-size: 2rem;
+  color: var(--accent);
+}
+
+.pied-bilan {
+  width: 100%;
+  position: static;
+  background: none;
+  margin-top: 16px;
+}
+
+/* ------------------------------------------------------------ console */
+.puces {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+}
+
+.puce {
+  flex: none;
+  border: 1px solid var(--bord);
+  background: var(--surface);
+  border-radius: 99px;
+  padding: 6px 14px;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.editeur {
+  width: 100%;
+  min-height: 220px;
+  resize: vertical;
+  background: var(--code-fond);
+  color: var(--code-texte);
+  border: none;
+  border-radius: 12px;
+  padding: 14px;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  margin-bottom: 12px;
+  tab-size: 2;
+}
+
+.vue-console .btn-principal {
+  width: 100%;
+}
+
+.sortie {
+  margin-top: 12px;
+  display: grid;
+  gap: 4px;
+}
+
+.ligne-sortie {
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid var(--bord);
+  font-size: 0.86rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.ligne-sortie.erreur {
+  color: var(--ko);
+  background: var(--ko-doux);
+  border-color: transparent;
+}
+
+.ligne-sortie.warn {
+  background: var(--accent-doux);
+  border-color: transparent;
+}
+
+/* ------------------------------------------------------------ profil */
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.stat {
+  background: var(--surface);
+  border: 1px solid var(--bord);
+  border-radius: var(--rayon);
+  padding: 14px;
+  display: grid;
+}
+
+.stat strong {
+  font-size: 1.6rem;
+  color: var(--accent);
+}
+
+.stat span {
+  font-size: 0.85rem;
+  color: var(--texte-2);
+}
+
+.segment {
+  display: flex;
+  background: var(--surface-2);
+  border-radius: 12px;
+  padding: 4px;
+}
+
+.segment button {
+  flex: 1;
+  border: none;
+  background: none;
+  padding: 10px;
+  border-radius: 9px;
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--texte-2);
+}
+
+.segment button.actif {
+  background: var(--surface);
+  color: var(--texte);
+  box-shadow: var(--ombre);
+}
+
+.version {
+  text-align: center;
+  color: var(--texte-2);
+  font-size: 0.8rem;
+  margin-top: 32px;
+}
+
+/* ------------------------------------------------------------ barre d'onglets */
+#onglets {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-around;
+  background: var(--surface);
+  border-top: 1px solid var(--bord);
+  padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+}
+
+.plein-ecran #onglets {
+  display: none;
+}
+
+#onglets a {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  font-size: 0.72rem;
+  color: var(--texte-2);
+  padding: 4px 8px;
+  min-width: 60px;
+  border-radius: 10px;
+}
+
+#onglets svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+#onglets a.actif {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.badge {
+  position: absolute;
+  top: 0;
+  right: 10px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: var(--accent);
+  color: var(--accent-texte);
+  font-size: 0.68rem;
+  font-weight: 700;
+  line-height: 18px;
+  text-align: center;
+}
+
+/* ------------------------------------------------------------ notification de mise à jour */
+.toast {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: calc(80px + env(safe-area-inset-bottom));
+  z-index: 20;
+  max-width: 600px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 10px 10px 16px;
+  border-radius: var(--rayon);
+  background: var(--texte);
+  color: var(--fond);
+  box-shadow: 0 6px 24px rgb(0 0 0 / 25%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
