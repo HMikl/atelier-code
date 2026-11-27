@@ -1,6 +1,6 @@
 # Atelier Code
 
-Une appli d'apprentissage sur téléphone, pour apprendre à créer des **applis de gestion** (bureau, web, mobile) : des leçons courtes, des exercices interactifs, des révisions espacées et une console JavaScript. **Elle fonctionne sans Internet** une fois installée.
+Une appli d'apprentissage sur téléphone, crée avec claude pour apprendre à créer des **applis de gestion** (bureau, web, mobile) : des leçons courtes, des exercices interactifs, des révisions espacées et une console JavaScript. **Elle fonctionne sans Internet** une fois installée.
 
 - **Modules actuels** : JavaScript moderne (8 leçons), TypeScript (6 leçons). Au total, 85 exercices et 33 cartes mémoire.
 - **Aucune compilation** : du HTML, du CSS et du JavaScript simples, servis tels quels.
@@ -8,6 +8,7 @@ Une appli d'apprentissage sur téléphone, pour apprendre à créer des **applis
 
 ---
 
+<<<<<<< HEAD
 ## 1. Mettre l'appli en ligne (GitHub Pages, gratuit)
 
 Une PWA doit être servie en **HTTPS**. GitHub Pages le fait gratuitement.
@@ -71,6 +72,8 @@ npm run verifier
 - qu'aucun fichier ne contient d'emoji ni de référence à un autre langage que JavaScript et TypeScript.
 
 ---
+=======
+>>>>>>> 17565ec71f75d6a6bd3353784659fbc125a33278
 
 ## Organisation des fichiers
 
@@ -98,6 +101,7 @@ outils/                 vérificateur de contenu, serveur local
 - **Révisions** (boîtes de Leitner) : une bonne réponse fait revenir l'élément après 1, 3, 7, 14 puis 30 jours. Une erreur le fait revenir dès le lendemain. Une session de révision compte au plus 15 éléments.
 - **Console** : pour essayer un exemple ou vérifier une intuition. Les boutons « Essayer » des fiches et des corrections y envoient le code.
 
+<<<<<<< HEAD
 ## Écrire du contenu
 
 Un module est un fichier `js/contenu/mN-sujet.js` :
@@ -140,6 +144,8 @@ Pour ajouter un module :
 2. l'ajouter dans `js/contenu/index.js` et dans la liste `FICHIERS` de `sw.js` ;
 3. augmenter `VERSION` ;
 4. lancer `npm run verifier`.
+=======
+>>>>>>> 17565ec71f75d6a6bd3353784659fbc125a33278
 
 Conseils de rédaction :
 
